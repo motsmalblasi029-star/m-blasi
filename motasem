@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ورقة عمل تفاعلية - مخطط الساق والأوراق</title>
+
+<style>
+    body{
+        font-family:'Tahoma',sans-serif;
+        background:linear-gradient(to bottom,#eef7ff,#d9ecff);
+        margin:0;
+        padding:0;
+        direction:rtl;
+    }
+
+    header{
+        background:#005b96;
+        color:white;
+        padding:20px;
+        text-align:center;
+        box-shadow:0 3px 8px rgba(0,0,0,0.2);
+    }
+
+    .container{
+        width:95%;
+        max-width:1200px;
+        margin:auto;
+        padding:20px;
+    }
+
+    .student-box{
+        background:white;
+        padding:20px;
+        border-radius:15px;
+        margin-bottom:20px;
+        box-shadow:0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    input[type="text"]{
+        width:300px;
+        padding:10px;
+        border-radius:10px;
+        border:1px solid #999;
+        font-size:16px;
+    }
+
+    .level{
+        background:white;
+        margin-bottom:30px;
+        padding:20px;
+        border-radius:20px;
+        box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    h2{
+        color:#005b96;
+    }
+
+    .question{
+        background:#f5fbff;
+        padding:15px;
+        margin-top:15px;
+        border-radius:15px;
+        border-right:6px solid #005b96;
+    }
+
+    .bloom{
+        color:#c0392b;
+        font-weight:bold;
+        margin-bottom:10px;
+    }
+
+    button{
+        background:#005b96;
+        color:white;
+        border:none;
+        padding:12px 25px;
+        border-radius:10px;
+        cursor:pointer;
+        margin-top:20px;
+        font-size:16px;
+    }
+
+    button:hover{
+        background:#003f6b;
+    }
+
+    .result{
+        margin-top:20px;
+        background:#ecfff0;
+        padding:15px;
+        border-radius:15px;
+        border:2px solid #2ecc71;
+    }
+
+    .wrong{
+        background:#fff3f3;
+        border-right:5px solid red;
+        padding:10px;
+        margin:10px 0;
+        border-radius:10px;
+    }
+
+    .drag-container{
+        display:flex;
+        gap:10px;
+        flex-wrap:wrap;
+        margin-top:10px;
+    }
+
+    .drag-item{
+        background:#005b96;
+        color:white;
+        padding:8px 15px;
+        border-radius:10px;
+        cursor:grab;
+    }
+
+    .drop-box{
+        min-height:40px;
+        border:2px dashed #005b96;
+        border-radius:10px;
+        padding:10px;
+        margin-top:10px;
+        background:#fff;
+    }
+
+    .certificate{
+        margin-top:20px;
+        background:linear-gradient(to left,#fff6d5,#ffeaa7);
+        padding:30px;
+        border:5px double #c79a00;
+        border-radius:20px;
+        text-align:center;
+    }
+
+    .certificate h1{
+        color:#8a5a00;
+        font-size:40px;
+    }
+
+    .certificate p{
+        font-size:22px;
+    }
+
+    img{
+        width:100%;
+        max-width:500px;
+        border-radius:15px;
+        margin-top:10px;
+    }
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>مدرسة محمد بن حمد الشرقي</h1>
+    <h2>ورقة عمل تمايز تفاعلية</h2>
+    <h3>درس مخطط الساق والأوراق - وحدة البيانات</h3>
+</header>
+
+<div class="container">
+
+<div class="student-box">
+    <label><strong>اسم الطالب:</strong></label>
+    <input type="text" id="studentName" placeholder="اكتب اسمك هنا">
+</div>
+
+<!-- المستوى الأول -->
+<div class="level">
+    <h2>المستوى الأول : المبتكرون</h2>
+
+    <div class="question">
+        <div class="bloom">تصنيف بلوم: التذكر</div>
+        <p>ما المقصود بالساق في مخطط الساق والأوراق؟</p>
+
+        <label><input type="radio" name="q1" value="خطأ"> الرقم الأخير</label><br>
+        <label><input type="radio" name="q1" value="صحيح"> الرقم الأول أو العشرات</label><br>
+        <label><input type="radio" name="q1" value="خطأ"> عدد البيانات</label><br>
+        <label><input type="radio" name="q1" value="خطأ"> المتوسط الحسابي</label>
+    </div>
+
+    <div class="question">
+        <div class="bloom">تصنيف بلوم: الفهم</div>
+
+        <p>في المخطط التالي، ما الساق؟</p>
+
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Stem-and-leaf_plot.svg/640px-Stem-and-leaf_plot.svg.png">
+
+        <label><input type="radio" name="q2" value="صحيح"> الأرقام الموجودة على اليسار</label><br>
+        <label><input type="radio" name="q2" value="خطأ"> الأرقام الموجودة على اليمين</label><br>
+        <label><input type="radio" name="q2" value="خطأ"> عدد الأوراق</label><br>
+        <label><input type="radio" name="q2" value="خطأ"> جميع ما سبق</label>
+    </div>
+
+    <div class="question">
+        <div class="bloom">تصنيف بلوم: التطبيق</div>
+
+        <p>اسحب الإجابة الصحيحة لإكمال الفراغ:</p>
+        <p>في العدد 47 فإن الساق = ______</p>
+
+        <div class="drag-container">
+            <div class="drag-item" draggable="true" id="drag4">4</div>
+            <div class="drag-item" draggable="true" id="drag7">7</div>
+        </div>
+
+        <div class="drop-box" data-answer="4"></div>
+    </div>
+
+    <div class="question">
+        <div class="bloom">تصنيف بلوم: التطبيق</div>
+        <p>ما الورقة في العدد 63؟</p>
+
+        <label><input type="radio" name="q4" value="خطأ"> 6</label><br>
+        <label><input type="radio" name="q4" value="صحيح"> 3</label><br>
+        <label><input type="radio" name="q4" value="خطأ"> 63</label><br>
+        <label><input type="radio" name="q4" value="خطأ"> 30</label>
+    </div>
+
+    <div class="question">
+        <div class="bloom">تصنيف بلوم: التحليل</div>
+
+        <p>اسحب العدد المناسب:</p>
+        <p>في مخطط الساق والأوراق يتم ترتيب البيانات من ______ إلى الأكبر.</p>
+
+        <div class="drag-container">
+            <div class="drag-item" draggable="true" id="small">الأصغر</div>
+            <div class="drag-item" draggable="true" id="big">الأكبر</div>
+        </div>
+
+        <div class="drop-box" data-answer="الأصغر"></div>
+    </div>
+
+    <button onclick="checkLevel1()">إنهاء المستوى الأول</button>
+
+    <div id="result1"></div>
+
+</div>
+
+<!-- المستوى الثاني -->
+<div class="level">
+
+    <h2>المستوى الثاني : المتميزون</h2>
+
+    <div class="question">
+        <div class="bloom">تصنيف بلوم: الفهم</div>
+
+        <p>أي القيم التالية تمثل الورقة في العدد 82؟</p>
+
+        <label><input type="radio" name="m1" value="خطأ"> 8</label><br>
+        <label><input type="radio" name="m1" value="صحيح"> 2</label><br>
+        <label><input type="radio" name="m1" value="خطأ"> 82</label><br>
+        <label><input type="radio" name="m1" value="خطأ"> 80</label>
+    </div>
+
+    <div class="question">
+        <div class="bloom">تصنيف بلوم: التطبيق</div>
+
+        <p>إذا كانت البيانات: 21 ، 25 ، 28 فإن الساق المشتركة هي:</p>
+
+        <label><input type="radio" name="m2" value="صحيح"> 2</label><br>
+        <label><input type="radio" name="m2" value="خطأ"> 1</label><br>
+        <label><input type="radio" name="m2" value="خطأ"> 5</label><br>
+        <label><input type="radio" name="m2" value="خطأ"> 8</label>
+    </div>
+
+    <div class="question">
+        <div class="bloom">تصنيف بلوم: التحليل</div>
+
+        <p>اسحب الإجابة الصحيحة:</p>
+
+        <p>الورقة للعدد 56 هي ______</p>
+
+        <div class="drag-container">
+            <div class="drag-item" draggable="true">5</div>
+            <div class="drag-item" draggable="true">6</div>
+        </div>
+
+        <div class="drop-box" data-answer="6"></div>
+    </div>
+
+    <div class="question">
+        <div class="bloom">تصنيف بلوم: التحليل</div>
+
+        <p>في أي اتجاه ترتب الأوراق؟</p>
+
+        <label><input type="radio" name="m4" value="صحيح"> تصاعدياً</label><br>
+        <label><input type="radio" name="m4" value="خطأ"> تنازلياً</label><br>
+        <label><input type="radio" name="m4" value="خطأ"> عشوائياً</label><br>
+        <label><input type="radio" name="m4" value="خطأ"> لا ترتب</label>
+    </div>
+
+    <div class="question">
+        <div class="bloom">تصنيف بلوم: التقييم</div>
+
+        <p>اسحب الكلمة الصحيحة:</p>
+
+        <p>يساعد مخطط الساق والأوراق على تنظيم ______</p>
+
+        <div class="drag-container">
+            <div class="drag-item" draggable="true">البيانات</div>
+            <div class="drag-item" draggable="true">الألوان</div>
+        </div>
+
+        <div class="drop-box" data-answer="البيانات"></div>
+    </div>
+
+    <button onclick="checkLevel2()">إنهاء المستوى الثاني</button>
+
+    <div id="result2"></div>
+
+</div>
+
+<!-- المستوى الثالث -->
+<div class="level">
+
+    <h2>المستوى الثالث : المبدعون</h2>
+
+    <div class="question">
+        <div class="bloom">تصنيف بلوم: التحليل</div>
+
+        <p>إذا كانت البيانات: 34 ، 35 ، 38 فإن الأوراق تكون:</p>
+
+        <label><input type="radio" name="a1" value="صحيح"> 4 ، 5 ، 8</label><br>
+        <label><input type="radio" name="a1" value="خطأ"> 3 ، 3 ، 3</label><br>
+        <label><input type="radio" name="a1" value="خطأ"> 30 ، 30 ، 30</label><br>
+        <label><input type="radio" name="a1" value="خطأ"> 34 ، 35 ، 38</label>
+    </div>
+
+    <div class="question">
+        <div class="bloom">تصنيف بلوم: التطبيق</div>
+
+        <p>اسحب الإجابة الصحيحة:</p>
+
+        <p>الساق للعدد 91 هي ______</p>
+
+        <div class="drag-container">
+            <div class="drag-item" draggable="true">9</div>
+            <div class="drag-item" draggable="true">1</div>
+        </div>
+
+        <div class="drop-box" data-answer="9"></div>
+    </div>
+
+    <div class="question">
+        <div class="bloom">تصنيف بلوم: التقييم</div>
+
+        <p>ما فائدة مخطط الساق والأوراق؟</p>
+
+        <label><input type="radio" name="a3" value="صحيح"> تنظيم البيانات بسهولة</label><br>
+        <label><input type="radio" name="a3" value="خطأ"> كتابة القصص</label><br>
+        <label><input type="radio" name="a3" value="خطأ"> رسم الخرائط</label><br>
+        <label><input type="radio" name="a3" value="خطأ"> معرفة الوقت</label>
+    </div>
+
+    <div class="question">
+        <div class="bloom">تصنيف بلوم: الإبداع</div>
+
+        <p>اسحب الكلمة المناسبة:</p>
+
+        <p>عند قراءة المخطط نبدأ من ______</p>
+
+        <div class="drag-container">
+            <div class="drag-item" draggable="true">الساق</div>
+            <div class="drag-item" draggable="true">الورقة</div>
+        </div>
+
+        <div class="drop-box" data-answer="الساق"></div>
+    </div>
+
+    <div class="question">
+        <div class="bloom">تصنيف بلوم: الإبداع</div>
+
+        <p>أي مما يلي يمثل بيانات مرتبة؟</p>
+
+        <label><input type="radio" name="a5" value="صحيح"> 12 ، 14 ، 15 ، 18</label><br>
+        <label><input type="radio" name="a5" value="خطأ"> 18 ، 12 ، 15</label><br>
+        <label><input type="radio" name="a5" value="خطأ"> 20 ، 10 ، 5</label><br>
+        <label><input type="radio" name="a5" value="خطأ"> 9 ، 1 ، 4</label>
+    </div>
+
+    <button onclick="checkLevel3()">إنهاء المستوى الثالث</button>
+
+    <div id="result3"></div>
+
+</div>
+
+</div>
+
+<script>
+
+const dragItems = document.querySelectorAll('.drag-item');
+const dropBoxes = document.querySelectorAll('.drop-box');
+
+dragItems.forEach(item=>{
+    item.addEventListener('dragstart',e=>{
+        e.dataTransfer.setData('text',e.target.textContent);
+    });
+});
+
+dropBoxes.forEach(box=>{
+    box.addEventListener('dragover',e=>{
+        e.preventDefault();
+    });
+
+    box.addEventListener('drop',e=>{
+        e.preventDefault();
+        box.textContent = e.dataTransfer.getData('text');
+    });
+});
+
+function checkLevel1(){
+
+    let score=0;
+    let feedback="";
+
+    const answers=[
+        {name:"q1",correct:"صحيح",explain:"الساق تمثل الرقم الأول أو العشرات."},
+        {name:"q2",correct:"صحيح",explain:"الأرقام على اليسار تمثل الساق."},
+        {drag:true,correct:"4",explain:"في العدد 47 فإن الساق هي 4 لأنها تمثل العشرات."},
+        {name:"q4",correct:"صحيح",explain:"الورقة هي الرقم الأخير وهو 3."},
+        {drag:true,correct:"الأصغر",explain:"يتم ترتيب البيانات من الأصغر إلى الأكبر."}
+    ];
+
+    let drags=document.querySelectorAll(".level:nth-of-type(2) .drop-box");
+
+    answers.forEach((q,index)=>{
+
+        if(q.drag){
+            if(drags[index-2].textContent.trim()==q.correct){
+                score++;
+            }else{
+                feedback += `<div class='wrong'>
+                <strong>إجابة خاطئة:</strong><br>
+                الإجابة الصحيحة: ${q.correct}<br>
+                الخطوات: ${q.explain}
+                </div>`;
+            }
+        }else{
+            let ans=document.querySelector(`input[name="${q.name}"]:checked`);
+            if(ans && ans.value==q.correct){
+                score++;
+            }else{
+                feedback += `<div class='wrong'>
+                <strong>إجابة خاطئة:</strong><br>
+                ${q.explain}
+                </div>`;
+            }
+        }
+    });
+
+    showResult(score,5,"result1",feedback);
+}
+
+function checkLevel2(){
+
+    let score=0;
+
+    let result=document.getElementById("result2");
+
+    const radios=["m1","m2","m4"];
+    radios.forEach(r=>{
+        let ans=document.querySelector(`input[name="${r}"]:checked`);
+        if(ans && ans.value=="صحيح") score++;
+    });
+
+    let drags=document.querySelectorAll(".level:nth-of-type(3) .drop-box");
+
+    if(drags[0].textContent.trim()=="6") score++;
+    if(drags[1].textContent.trim()=="البيانات") score++;
+
+    showResult(score,5,"result2","");
+}
+
+function checkLevel3(){
+
+    let score=0;
+
+    const radios=["a1","a3","a5"];
+
+    radios.forEach(r=>{
+        let ans=document.querySelector(`input[name="${r}"]:checked`);
+        if(ans && ans.value=="صحيح") score++;
+    });
+
+    let drags=document.querySelectorAll(".level:nth-of-type(4) .drop-box");
+
+    if(drags[0].textContent.trim()=="9") score++;
+    if(drags[1].textContent.trim()=="الساق") score++;
+
+    showResult(score,5,"result3","");
+}
+
+function showResult(score,total,id,feedback){
+
+    let percent=(score/total)*100;
+
+    let student=document.getElementById("studentName").value || "الطالب";
+
+    let html=`<div class='result'>
+    <h3>النتيجة: ${score} / ${total}</h3>
+    <h3>النسبة المئوية: ${percent}%</h3>
+    ${feedback}
+    </div>`;
+
+    if(percent>=70){
+
+        html += `
+        <div class='certificate'>
+            <h1>شهادة تميز</h1>
+            <p>تمنح هذه الشهادة للطالب</p>
+            <h2>${student}</h2>
+            <p>لحصوله على نسبة ${percent}% في ورقة العمل التفاعلية</p>
+            <h3>مادة الرياضيات - مخطط الساق والأوراق</h3>
+            <h3>مدرسة محمد بن حمد الشرقي</h3>
+        </div>
+        `;
+    }
+
+    document.getElementById(id).innerHTML=html;
+}
+
+</script>
+
+</body>
+</html>
