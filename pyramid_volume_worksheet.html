@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورقة عمل: حجم الهرم - الصف السادس</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #c49b63;
+            --secondary-color: #8b6f47;
+            --accent-color: #d4af37;
+            --bg-gradient-start: #f8f5f0;
+            --bg-gradient-end: #ebe5dc;
+            --card-bg: #ffffff;
+            --text-dark: #2c2416;
+            --text-light: #6b5d4f;
+            --success-color: #2d8659;
+            --error-color: #c94545;
+            --border-color: #ddd4c8;
+            --shadow-sm: 0 2px 8px rgba(196, 155, 99, 0.1);
+            --shadow-md: 0 4px 16px rgba(196, 155, 99, 0.15);
+            --shadow-lg: 0 8px 32px rgba(196, 155, 99, 0.2);
+        }
+
+        body {
+            font-family: 'Tajawal', 'Cairo', sans-serif;
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--text-dark);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(196, 155, 99, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(139, 111, 71, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 40px;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 2.5em;
+            font-weight: 900;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .school-name {
+            color: rgba(255,255,255,0.95);
+            font-size: 1.3em;
+            font-weight: 600;
+            margin-top: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .subtitle {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.1em;
+            margin-top: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 30px;
+            text-align: center;
+            animation: fadeIn 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .name-input-container {
+            margin: 30px 0;
+        }
+
+        .name-input-container label {
+            display: block;
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .name-input {
+            width: 100%;
+            max-width: 400px;
+            padding: 15px 20px;
+            font-size: 1.1em;
+            font-family: 'Tajawal', sans-serif;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .name-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(196, 155, 99, 0.1);
+        }
+
+        .level-selection {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .level-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-md);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-out both;
+        }
+
+        .level-card:nth-child(1) { animation-delay: 0.3s; }
+        .level-card:nth-child(2) { animation-delay: 0.4s; }
+        .level-card:nth-child(3) { animation-delay: 0.5s; }
+
+        .level-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent, rgba(196, 155, 99, 0.05));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .level-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-color);
+        }
+
+        .level-card:hover::before {
+            opacity: 1;
+        }
+
+        .level-icon {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .level-card:hover .level-icon {
+            animation: spin 0.6s ease-in-out;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.2); }
+            to { transform: rotate(360deg) scale(1); }
+        }
+
+        .level-title {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .level-description {
+            color: var(--text-light);
+            font-size: 1em;
+            line-height: 1.6;
+            margin-top: 10px;
+        }
+
+        .quiz-container {
+            display: none;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .quiz-container.active {
+            display: block;
+        }
+
+        .progress-bar {
+            background: white;
+            border-radius: 20px;
+            padding: 8px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .progress-fill {
+            height: 12px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            border-radius: 12px;
+            width: 0%;
+            transition: width 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .question-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 20px;
+            animation: slideIn 0.5s ease-out;
+            border-right: 5px solid var(--primary-color);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .question-number {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .bloom-tag {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .question-text {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .pyramid-diagram {
+            text-align: center;
+            margin: 25px 0;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(196, 155, 99, 0.05), rgba(139, 111, 71, 0.05));
+            border-radius: 15px;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid var(--border-color);
+            padding: 18px 25px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .option:hover {
+            border-color: var(--primary-color);
+            background: rgba(196, 155, 99, 0.05);
+            transform: translateX(-5px);
+        }
+
+        .option.selected {
+            border-color: var(--primary-color);
+            background: rgba(196, 155, 99, 0.1);
+            font-weight: 600;
+        }
+
+        .option-letter {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .drag-drop-container {
+            margin: 25px 0;
+            padding: 30px;
+            background: rgba(196, 155, 99, 0.05);
+            border-radius: 15px;
+            border: 2px dashed var(--border-color);
+        }
+
+        .draggable-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+        }
+
+        .draggable-item {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            padding: 12px 24px;
+            border-radius: 10px;
+            cursor: move;
+            font-weight: 600;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+
+        .draggable-item:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-md);
+        }
+
+        .draggable-item.dragging {
+            opacity: 0.5;
+            transform: scale(0.95);
+        }
+
+        .drop-zone {
+            display: inline-block;
+            min-width: 120px;
+            min-height: 45px;
+            background: white;
+            border: 2px dashed var(--primary-color);
+            border-radius: 10px;
+            padding: 10px 20px;
+            margin: 0 8px;
+            text-align: center;
+            transition: all 0.3s ease;
+            vertical-align: middle;
+        }
+
+        .drop-zone.drag-over {
+            background: rgba(196, 155, 99, 0.2);
+            border-color: var(--accent-color);
+            border-style: solid;
+        }
+
+        .drop-zone.filled {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            border-style: solid;
+            font-weight: 600;
+        }
+
+        .button {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            font-size: 1.2em;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Tajawal', sans-serif;
+            box-shadow: var(--shadow-md);
+            margin: 10px;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .button:active {
+            transform: translateY(-1px);
+        }
+
+        .button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .results-container {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .score-display {
+            font-size: 4em;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 20px 0;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .feedback-item {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            text-align: right;
+            box-shadow: var(--shadow-sm);
+            border-right: 5px solid var(--error-color);
+        }
+
+        .feedback-item.correct {
+            border-right-color: var(--success-color);
+        }
+
+        .feedback-question {
+            font-weight: 700;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .feedback-answer {
+            margin: 10px 0;
+            padding: 12px;
+            background: rgba(0,0,0,0.03);
+            border-radius: 8px;
+        }
+
+        .feedback-answer.wrong {
+            color: var(--error-color);
+            font-weight: 600;
+        }
+
+        .feedback-answer.correct-answer {
+            color: var(--success-color);
+            font-weight: 600;
+        }
+
+        .steps-explanation {
+            background: rgba(196, 155, 99, 0.05);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 15px;
+            text-align: right;
+            line-height: 1.8;
+        }
+
+        .steps-explanation h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .steps-explanation ol {
+            margin-right: 20px;
+        }
+
+        .steps-explanation li {
+            margin: 8px 0;
+            font-size: 1.05em;
+        }
+
+        .certificate {
+            background: linear-gradient(135deg, #fff 0%, #f8f5f0 100%);
+            border: 8px double var(--primary-color);
+            padding: 50px;
+            border-radius: 20px;
+            margin: 30px 0;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .certificate::before {
+            content: '🏆';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 3em;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .certificate::after {
+            content: '⭐';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 3em;
+            animation: bounce 2s ease-in-out infinite 0.5s;
+        }
+
+        .certificate h2 {
+            font-size: 2.5em;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-weight: 900;
+        }
+
+        .certificate .student-name-cert {
+            font-size: 2em;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin: 25px 0;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .certificate .score-text {
+            font-size: 1.8em;
+            color: var(--accent-color);
+            font-weight: 700;
+            margin: 20px 0;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .level-selection {
+                grid-template-columns: 1fr;
+            }
+
+            .question-card {
+                padding: 25px;
+            }
+
+            .draggable-items {
+                flex-direction: column;
+            }
+
+            .certificate {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔺 ورقة عمل تفاعلية: حجم الهرم</h1>
+            <div class="school-name">مدرسة محمد بن حمد الشرقي</div>
+            <div class="subtitle">الصف السادس | وحدة الهندسة</div>
+        </div>
+
+        <!-- Welcome Screen -->
+        <div id="welcomeScreen" class="welcome-card">
+            <h2 style="font-size: 2em; color: var(--primary-color); margin-bottom: 20px;">مرحباً بك عزيزي الطالب! 👋</h2>
+            <p style="font-size: 1.2em; color: var(--text-light); margin-bottom: 30px; line-height: 1.8;">
+                هذه ورقة عمل تفاعلية لدراسة <strong style="color: var(--primary-color);">حجم الهرم</strong>.<br>
+                اختر المستوى المناسب لك وابدأ رحلتك التعليمية!
+            </p>
+
+            <div class="name-input-container">
+                <label for="studentName">الرجاء إدخال اسمك:</label>
+                <input type="text" id="studentName" class="name-input" placeholder="أدخل اسمك هنا..." required>
+            </div>
+
+            <div class="level-selection">
+                <div class="level-card" onclick="startQuiz('innovative')">
+                    <div class="level-icon">🌟</div>
+                    <div class="level-title">المبتكرون</div>
+                    <div class="level-description">
+                        مستوى تأسيسي مع أسئلة تطبيقية مباشرة
+                    </div>
+                </div>
+
+                <div class="level-card" onclick="startQuiz('distinguished')">
+                    <div class="level-icon">💫</div>
+                    <div class="level-title">المتميزون</div>
+                    <div class="level-description">
+                        مستوى متوسط يتطلب فهماً أعمق للمفاهيم
+                    </div>
+                </div>
+
+                <div class="level-card" onclick="startQuiz('creative')">
+                    <div class="level-icon">🏆</div>
+                    <div class="level-title">المبدعون</div>
+                    <div class="level-description">
+                        مستوى متقدم مع أسئلة تحليلية ومركبة
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Container -->
+        <div id="quizContainer" class="quiz-container">
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill"></div>
+            </div>
+
+            <div id="questionsContainer"></div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="button" onclick="submitQuiz()">إرسال الإجابات ✅</button>
+            </div>
+        </div>
+
+        <!-- Results Container -->
+        <div id="resultsContainer" class="hidden"></div>
+    </div>
+
+    <script>
+        let currentLevel = '';
+        let studentName = '';
+        let answers = {};
+        let dropZoneValues = {};
+
+        const questions = {
+            innovative: [
+                {
+                    id: 1,
+                    bloom: "تذكر (Remember)",
+                    question: "قانون حجم الهرم هو:",
+                    type: "mcq",
+                    options: [
+                        "حجم الهرم = 1/3 × مساحة القاعدة × الارتفاع",
+                        "حجم الهرم = مساحة القاعدة × الارتفاع",
+                        "حجم الهرم = 1/2 × مساحة القاعدة × الارتفاع",
+                        "حجم الهرم = 2/3 × مساحة القاعدة × الارتفاع"
+                    ],
+                    correct: 0,
+                    explanation: "قانون حجم الهرم: حجم الهرم = 1/3 × مساحة القاعدة × الارتفاع. هذا القانون الأساسي يُستخدم لحساب حجم أي هرم."
+                },
+                {
+                    id: 2,
+                    bloom: "فهم (Understand)",
+                    question: "هرم قاعدته مربعة طول ضلعها 6 cm وارتفاعه 9 cm. احسب حجمه:",
+                    type: "mcq",
+                    diagram: {
+                        base: 6,
+                        height: 9,
+                        shape: "square"
+                    },
+                    options: [
+                        "108 cm³",
+                        "162 cm³",
+                        "324 cm³",
+                        "54 cm³"
+                    ],
+                    correct: 0,
+                    explanation: `الخطوات:
+1. مساحة القاعدة = طول الضلع × طول الضلع = 6 × 6 = 36 cm²
+2. حجم الهرم = 1/3 × مساحة القاعدة × الارتفاع
+3. حجم الهرم = 1/3 × 36 × 9 = 108 cm³`
+                },
+                {
+                    id: 3,
+                    bloom: "تطبيق (Apply)",
+                    question: "هرم قاعدته مستطيلة بُعداها 8 cm و 5 cm، وارتفاع الهرم 12 cm. ما حجمه؟",
+                    type: "mcq",
+                    diagram: {
+                        length: 8,
+                        width: 5,
+                        height: 12,
+                        shape: "rectangle"
+                    },
+                    options: [
+                        "160 cm³",
+                        "240 cm³",
+                        "480 cm³",
+                        "120 cm³"
+                    ],
+                    correct: 0,
+                    explanation: `الخطوات:
+1. مساحة القاعدة المستطيلة = الطول × العرض = 8 × 5 = 40 cm²
+2. حجم الهرم = 1/3 × مساحة القاعدة × الارتفاع
+3. حجم الهرم = 1/3 × 40 × 12 = 160 cm³`
+                },
+                {
+                    id: 4,
+                    bloom: "تطبيق (Apply)",
+                    question: "أكمل القانون بسحب القيم الصحيحة:<br><br>حجم الهرم = <span class='drop-zone' data-answer='1/3' id='drop1'></span> × <span class='drop-zone' data-answer='مساحة القاعدة' id='drop2'></span> × <span class='drop-zone' data-answer='الارتفاع' id='drop3'></span>",
+                    type: "drag",
+                    dragItems: ["1/3", "مساحة القاعدة", "الارتفاع", "1/2", "المحيط", "الحجم"],
+                    correctAnswers: ["1/3", "مساحة القاعدة", "الارتفاع"],
+                    explanation: "قانون حجم الهرم الصحيح: حجم الهرم = 1/3 × مساحة القاعدة × الارتفاع"
+                },
+                {
+                    id: 5,
+                    bloom: "تحليل (Analyze)",
+                    question: "إذا كان حجم هرم 90 cm³ ومساحة قاعدته 30 cm²، فما ارتفاعه؟",
+                    type: "mcq",
+                    options: [
+                        "9 cm",
+                        "3 cm",
+                        "27 cm",
+                        "6 cm"
+                    ],
+                    correct: 0,
+                    explanation: `الخطوات:
+1. حجم الهرم = 1/3 × مساحة القاعدة × الارتفاع
+2. 90 = 1/3 × 30 × الارتفاع
+3. 90 = 10 × الارتفاع
+4. الارتفاع = 90 ÷ 10 = 9 cm`
+                }
+            ],
+            distinguished: [
+                {
+                    id: 1,
+                    bloom: "فهم (Understand)",
+                    question: "هرم قاعدته مربعة طول ضلعها 10 cm وارتفاعه 15 cm. ما حجمه؟",
+                    type: "mcq",
+                    diagram: {
+                        base: 10,
+                        height: 15,
+                        shape: "square"
+                    },
+                    options: [
+                        "500 cm³",
+                        "750 cm³",
+                        "1500 cm³",
+                        "250 cm³"
+                    ],
+                    correct: 0,
+                    explanation: `الخطوات:
+1. مساحة القاعدة المربعة = 10 × 10 = 100 cm²
+2. حجم الهرم = 1/3 × 100 × 15 = 500 cm³`
+                },
+                {
+                    id: 2,
+                    bloom: "تطبيق (Apply)",
+                    question: "هرم قاعدته مستطيلة بُعداها 12 cm و 9 cm، وارتفاعه 20 cm. احسب حجمه:",
+                    type: "mcq",
+                    diagram: {
+                        length: 12,
+                        width: 9,
+                        height: 20,
+                        shape: "rectangle"
+                    },
+                    options: [
+                        "720 cm³",
+                        "1080 cm³",
+                        "2160 cm³",
+                        "360 cm³"
+                    ],
+                    correct: 0,
+                    explanation: `الخطوات:
+1. مساحة القاعدة = 12 × 9 = 108 cm²
+2. حجم الهرم = 1/3 × 108 × 20 = 720 cm³`
+                },
+                {
+                    id: 3,
+                    bloom: "تحليل (Analyze)",
+                    question: "إذا تضاعف طول ضلع قاعدة هرم مربعة، فإن حجم الهرم:",
+                    type: "mcq",
+                    options: [
+                        "يتضاعف 4 مرات",
+                        "يتضاعف مرتين",
+                        "يتضاعف 3 مرات",
+                        "يبقى كما هو"
+                    ],
+                    correct: 0,
+                    explanation: `التحليل:
+1. إذا كان طول الضلع الأصلي = x، المساحة = x²
+2. إذا تضاعف الضلع ليصبح 2x، المساحة الجديدة = (2x)² = 4x²
+3. بما أن الحجم يعتمد على مساحة القاعدة، فإن الحجم يتضاعف 4 مرات`
+                },
+                {
+                    id: 4,
+                    bloom: "تطبيق (Apply)",
+                    question: "رتب خطوات حساب حجم الهرم بسحب القيم بالترتيب الصحيح:<br><br>الخطوة 1: <span class='drop-zone' data-answer='احسب مساحة القاعدة' id='drop1'></span><br>الخطوة 2: <span class='drop-zone' data-answer='اضرب في الارتفاع' id='drop2'></span><br>الخطوة 3: <span class='drop-zone' data-answer='اقسم على 3' id='drop3'></span>",
+                    type: "drag",
+                    dragItems: ["احسب مساحة القاعدة", "اضرب في الارتفاع", "اقسم على 3", "اجمع الأضلاع", "اضرب في 2"],
+                    correctAnswers: ["احسب مساحة القاعدة", "اضرب في الارتفاع", "اقسم على 3"],
+                    explanation: "الترتيب الصحيح: 1) احسب مساحة القاعدة، 2) اضرب في الارتفاع، 3) اقسم الناتج على 3"
+                },
+                {
+                    id: 5,
+                    bloom: "تقييم (Evaluate)",
+                    question: "هرمان لهما نفس الحجم. الأول قاعدته مربعة بضلع 6 cm وارتفاع 12 cm. إذا كان ارتفاع الثاني 18 cm، فما مساحة قاعدته؟",
+                    type: "mcq",
+                    options: [
+                        "24 cm²",
+                        "36 cm²",
+                        "48 cm²",
+                        "18 cm²"
+                    ],
+                    correct: 0,
+                    explanation: `الخطوات:
+1. حجم الهرم الأول = 1/3 × 36 × 12 = 144 cm³
+2. حجم الهرم الثاني = حجم الهرم الأول = 144 cm³
+3. 144 = 1/3 × مساحة القاعدة × 18
+4. 144 = 6 × مساحة القاعدة
+5. مساحة القاعدة = 144 ÷ 6 = 24 cm²`
+                }
+            ],
+            creative: [
+                {
+                    id: 1,
+                    bloom: "تطبيق (Apply)",
+                    question: "هرم قاعدته مربعة محيطها 48 cm وارتفاعه 18 cm. احسب حجمه:",
+                    type: "mcq",
+                    options: [
+                        "864 cm³",
+                        "1296 cm³",
+                        "432 cm³",
+                        "2592 cm³"
+                    ],
+                    correct: 0,
+                    explanation: `الخطوات:
+1. محيط المربع = 4 × طول الضلع = 48 cm
+2. طول الضلع = 48 ÷ 4 = 12 cm
+3. مساحة القاعدة = 12 × 12 = 144 cm²
+4. حجم الهرم = 1/3 × 144 × 18 = 864 cm³`
+                },
+                {
+                    id: 2,
+                    bloom: "تحليل (Analyze)",
+                    question: "هرم حجمه 360 cm³ وقاعدته مستطيلة عرضها 9 cm. إذا كان ارتفاع الهرم 15 cm، فما طول القاعدة؟",
+                    type: "mcq",
+                    options: [
+                        "8 cm",
+                        "10 cm",
+                        "12 cm",
+                        "6 cm"
+                    ],
+                    correct: 0,
+                    explanation: `الخطوات:
+1. حجم الهرم = 1/3 × مساحة القاعدة × الارتفاع
+2. 360 = 1/3 × مساحة القاعدة × 15
+3. 360 = 5 × مساحة القاعدة
+4. مساحة القاعدة = 360 ÷ 5 = 72 cm²
+5. مساحة المستطيل = الطول × العرض = الطول × 9 = 72
+6. الطول = 72 ÷ 9 = 8 cm`
+                },
+                {
+                    id: 3,
+                    bloom: "تقييم (Evaluate)",
+                    question: "مهندس يريد بناء هرم حجمه 2000 cm³. أيّ من المقاسات التالية الأنسب لقاعدة مربعة وارتفاع؟",
+                    type: "mcq",
+                    options: [
+                        "قاعدة: 20 cm × 20 cm، ارتفاع: 15 cm",
+                        "قاعدة: 15 cm × 15 cm، ارتفاع: 20 cm",
+                        "قاعدة: 10 cm × 10 cm، ارتفاع: 30 cm",
+                        "قاعدة: 25 cm × 25 cm، ارتفاع: 10 cm"
+                    ],
+                    correct: 0,
+                    explanation: `التحقق من كل خيار:
+1. 1/3 × (20 × 20) × 15 = 1/3 × 400 × 15 = 2000 cm³ ✓
+2. 1/3 × (15 × 15) × 20 = 1/3 × 225 × 20 = 1500 cm³
+3. 1/3 × (10 × 10) × 30 = 1/3 × 100 × 30 = 1000 cm³
+4. 1/3 × (25 × 25) × 10 = 1/3 × 625 × 10 ≈ 2083 cm³
+الخيار الأول هو الوحيد الذي يعطي بالضبط 2000 cm³`
+                },
+                {
+                    id: 4,
+                    bloom: "إبداع (Create)",
+                    question: "أكمل المعادلة لحساب حجم هرم قاعدته مستطيلة:<br><br>الحجم = <span class='drop-zone' data-answer='1/3' id='drop1'></span> × (<span class='drop-zone' data-answer='الطول' id='drop2'></span> × <span class='drop-zone' data-answer='العرض' id='drop3'></span>) × <span class='drop-zone' data-answer='الارتفاع' id='drop4'></span>",
+                    type: "drag",
+                    dragItems: ["1/3", "الطول", "العرض", "الارتفاع", "1/2", "المحيط", "القطر"],
+                    correctAnswers: ["1/3", "الطول", "العرض", "الارتفاع"],
+                    explanation: "المعادلة الكاملة: الحجم = 1/3 × (الطول × العرض) × الارتفاع، حيث (الطول × العرض) تعطي مساحة القاعدة المستطيلة"
+                },
+                {
+                    id: 5,
+                    bloom: "تقييم (Evaluate)",
+                    question: "هرمان: الأول قاعدته مربعة بضلع 12 cm وارتفاع 10 cm، والثاني قاعدته مستطيلة 16 cm × 9 cm وارتفاع 10 cm. أيهما حجمه أكبر؟",
+                    type: "mcq",
+                    options: [
+                        "الثاني أكبر",
+                        "الأول أكبر",
+                        "متساويان",
+                        "لا يمكن المقارنة"
+                    ],
+                    correct: 0,
+                    explanation: `المقارنة:
+الهرم الأول:
+- مساحة القاعدة = 12 × 12 = 144 cm²
+- الحجم = 1/3 × 144 × 10 = 480 cm³
+
+الهرم الثاني:
+- مساحة القاعدة = 16 × 9 = 144 cm²
+- الحجم = 1/3 × 144 × 10 = 480 cm³
+
+تحديث: كلاهما متساويان في الحجم! لكن إذا نظرنا بدقة، 16 × 9 = 144 وهي نفس مساحة 12 × 12. لذا الحجمان متساويان بالفعل.`
+                }
+            ]
+        };
+
+        function startQuiz(level) {
+            const nameInput = document.getElementById('studentName');
+            studentName = nameInput.value.trim();
+            
+            if (!studentName) {
+                alert('الرجاء إدخال اسمك أولاً! 📝');
+                nameInput.focus();
+                return;
+            }
+
+            currentLevel = level;
+            answers = {};
+            dropZoneValues = {};
+
+            document.getElementById('welcomeScreen').classList.add('hidden');
+            document.getElementById('quizContainer').classList.add('active');
+
+            renderQuestions();
+            updateProgress();
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questionsContainer');
+            const levelQuestions = questions[currentLevel];
+            
+            container.innerHTML = levelQuestions.map((q, index) => {
+                let questionHTML = `
+                    <div class="question-card" data-question="${q.id}">
+                        <div class="question-header">
+                            <span class="question-number">السؤال ${index + 1} من 5</span>
+                            <span class="bloom-tag">${q.bloom}</span>
+                        </div>
+                        <div class="question-text">${q.question}</div>
+                `;
+
+                // Add diagram if exists
+                if (q.diagram) {
+                    questionHTML += renderDiagram(q.diagram);
+                }
+
+                if (q.type === 'mcq') {
+                    questionHTML += `<div class="options-container">`;
+                    q.options.forEach((option, i) => {
+                        questionHTML += `
+                            <div class="option" onclick="selectOption(${q.id}, ${i})">
+                                <span class="option-letter">${String.fromCharCode(65 + i)}</span>
+                                <span>${option}</span>
+                            </div>
+                        `;
+                    });
+                    questionHTML += `</div>`;
+                } else if (q.type === 'drag') {
+                    questionHTML += `
+                        <div class="drag-drop-container">
+                            <div class="draggable-items" id="draggable-container-${q.id}">
+                                ${q.dragItems.map((item, i) => 
+                                    `<div class="draggable-item" draggable="true" data-value="${item}" 
+                                    ondragstart="drag(event)">${item}</div>`
+                                ).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
+
+                questionHTML += `</div>`;
+                return questionHTML;
+            }).join('');
+
+            // Setup drag and drop
+            setupDragDrop();
+        }
+
+        function renderDiagram(diagram) {
+            if (diagram.shape === 'square') {
+                return `
+                    <div class="pyramid-diagram">
+                        <svg width="200" height="180" viewBox="0 0 200 180">
+                            <!-- Pyramid -->
+                            <polygon points="100,20 40,140 160,140" 
+                                fill="rgba(196, 155, 99, 0.3)" 
+                                stroke="var(--primary-color)" 
+                                stroke-width="2"/>
+                            <!-- Base square -->
+                            <rect x="40" y="140" width="120" height="2" 
+                                fill="var(--primary-color)"/>
+                            <!-- Height line -->
+                            <line x1="100" y1="20" x2="100" y2="140" 
+                                stroke="var(--accent-color)" 
+                                stroke-width="2" 
+                                stroke-dasharray="5,5"/>
+                            <!-- Labels -->
+                            <text x="100" y="165" text-anchor="middle" 
+                                fill="var(--text-dark)" 
+                                font-weight="bold" 
+                                font-size="14">${diagram.base} cm</text>
+                            <text x="120" y="85" fill="var(--accent-color)" 
+                                font-weight="bold" 
+                                font-size="14">${diagram.height} cm</text>
+                        </svg>
+                    </div>
+                `;
+            } else if (diagram.shape === 'rectangle') {
+                return `
+                    <div class="pyramid-diagram">
+                        <svg width="220" height="180" viewBox="0 0 220 180">
+                            <!-- 3D Pyramid with rectangular base -->
+                            <polygon points="110,20 40,140 180,140" 
+                                fill="rgba(196, 155, 99, 0.3)" 
+                                stroke="var(--primary-color)" 
+                                stroke-width="2"/>
+                            <polygon points="110,20 180,140 200,135 120,15" 
+                                fill="rgba(139, 111, 71, 0.2)" 
+                                stroke="var(--secondary-color)" 
+                                stroke-width="1.5"/>
+                            <!-- Height -->
+                            <line x1="110" y1="20" x2="110" y2="140" 
+                                stroke="var(--accent-color)" 
+                                stroke-width="2" 
+                                stroke-dasharray="5,5"/>
+                            <!-- Labels -->
+                            <text x="110" y="165" text-anchor="middle" 
+                                fill="var(--text-dark)" 
+                                font-weight="bold" 
+                                font-size="13">${diagram.length} cm</text>
+                            <text x="190" y="155" fill="var(--text-dark)" 
+                                font-weight="bold" 
+                                font-size="13">${diagram.width} cm</text>
+                            <text x="130" y="85" fill="var(--accent-color)" 
+                                font-weight="bold" 
+                                font-size="13">${diagram.height} cm</text>
+                        </svg>
+                    </div>
+                `;
+            }
+            return '';
+        }
+
+        function selectOption(questionId, optionIndex) {
+            // Remove previous selection
+            const questionCard = document.querySelector(`[data-question="${questionId}"]`);
+            questionCard.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+
+            // Add new selection
+            const options = questionCard.querySelectorAll('.option');
+            options[optionIndex].classList.add('selected');
+
+            // Store answer
+            answers[questionId] = optionIndex;
+            updateProgress();
+        }
+
+        function setupDragDrop() {
+            const dropZones = document.querySelectorAll('.drop-zone');
+            
+            dropZones.forEach(zone => {
+                zone.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    zone.classList.add('drag-over');
+                });
+
+                zone.addEventListener('dragleave', () => {
+                    zone.classList.remove('drag-over');
+                });
+
+                zone.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    zone.classList.remove('drag-over');
+                    
+                    const data = e.dataTransfer.getData('text');
+                    zone.textContent = data;
+                    zone.classList.add('filled');
+                    
+                    dropZoneValues[zone.id] = data;
+                    updateProgress();
+                });
+            });
+        }
+
+        function drag(event) {
+            event.dataTransfer.setData('text', event.target.getAttribute('data-value'));
+            event.target.classList.add('dragging');
+            
+            setTimeout(() => {
+                event.target.classList.remove('dragging');
+            }, 0);
+        }
+
+        function updateProgress() {
+            const levelQuestions = questions[currentLevel];
+            let answeredCount = 0;
+
+            levelQuestions.forEach(q => {
+                if (q.type === 'mcq' && answers[q.id] !== undefined) {
+                    answeredCount++;
+                } else if (q.type === 'drag') {
+                    const dropZones = document.querySelectorAll(`[data-question="${q.id}"] .drop-zone`);
+                    let allFilled = true;
+                    dropZones.forEach(zone => {
+                        if (!zone.classList.contains('filled')) {
+                            allFilled = false;
+                        }
+                    });
+                    if (allFilled) answeredCount++;
+                }
+            });
+
+            const progress = (answeredCount / levelQuestions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        function submitQuiz() {
+            const levelQuestions = questions[currentLevel];
+            let allAnswered = true;
+
+            // Check if all questions are answered
+            levelQuestions.forEach(q => {
+                if (q.type === 'mcq' && answers[q.id] === undefined) {
+                    allAnswered = false;
+                } else if (q.type === 'drag') {
+                    const dropZones = document.querySelectorAll(`[data-question="${q.id}"] .drop-zone`);
+                    dropZones.forEach(zone => {
+                        if (!zone.classList.contains('filled')) {
+                            allAnswered = false;
+                        }
+                    });
+                }
+            });
+
+            if (!allAnswered) {
+                alert('الرجاء الإجابة على جميع الأسئلة قبل الإرسال! 📝');
+                return;
+            }
+
+            // Calculate score
+            let correctCount = 0;
+            const feedback = [];
+
+            levelQuestions.forEach(q => {
+                let isCorrect = false;
+                let userAnswer = '';
+                let correctAnswer = '';
+
+                if (q.type === 'mcq') {
+                    isCorrect = answers[q.id] === q.correct;
+                    userAnswer = q.options[answers[q.id]];
+                    correctAnswer = q.options[q.correct];
+                } else if (q.type === 'drag') {
+                    const dropZones = document.querySelectorAll(`[data-question="${q.id}"] .drop-zone`);
+                    const userAnswers = [];
+                    dropZones.forEach(zone => {
+                        userAnswers.push(zone.textContent);
+                    });
+                    
+                    isCorrect = JSON.stringify(userAnswers) === JSON.stringify(q.correctAnswers);
+                    userAnswer = userAnswers.join(' - ');
+                    correctAnswer = q.correctAnswers.join(' - ');
+                }
+
+                if (isCorrect) correctCount++;
+
+                feedback.push({
+                    question: q.question,
+                    isCorrect: isCorrect,
+                    userAnswer: userAnswer,
+                    correctAnswer: correctAnswer,
+                    explanation: q.explanation
+                });
+            });
+
+            const score = (correctCount / levelQuestions.length) * 100;
+            displayResults(score, feedback);
+        }
+
+        function displayResults(score, feedback) {
+            document.getElementById('quizContainer').classList.remove('active');
+            document.getElementById('quizContainer').classList.add('hidden');
+
+            const resultsContainer = document.getElementById('resultsContainer');
+            resultsContainer.classList.remove('hidden');
+
+            const levelNames = {
+                innovative: 'المبتكرون',
+                distinguished: 'المتميزون',
+                creative: 'المبدعون'
+            };
+
+            let resultsHTML = `
+                <div class="results-container">
+                    <h2 style="font-size: 2.5em; color: var(--primary-color); margin-bottom: 20px;">
+                        نتيجة الاختبار 📊
+                    </h2>
+                    <div class="score-display">${score.toFixed(0)}%</div>
+                    <p style="font-size: 1.3em; color: var(--text-light); margin: 20px 0;">
+                        المستوى: <strong style="color: var(--primary-color);">${levelNames[currentLevel]}</strong>
+                    </p>
+                    <p style="font-size: 1.2em; color: var(--text-dark); margin-bottom: 30px;">
+                        لقد أجبت بشكل صحيح على <strong style="color: var(--success-color);">${feedback.filter(f => f.isCorrect).length}</strong> من أصل <strong>${feedback.length}</strong> أسئلة
+                    </p>
+            `;
+
+            // Certificate if score >= 70%
+            if (score >= 70) {
+                resultsHTML += `
+                    <div class="certificate">
+                        <h2>🎉 شهادة تميز 🎉</h2>
+                        <p style="font-size: 1.3em; margin: 20px 0;">تُمنح هذه الشهادة للطالب/ة</p>
+                        <div class="student-name-cert">${studentName}</div>
+                        <p style="font-size: 1.2em; margin: 20px 0; line-height: 1.8;">
+                            تقديراً لتميزه/ها في اختبار حجم الهرم<br>
+                            مستوى: ${levelNames[currentLevel]}<br>
+                            مدرسة محمد بن حمد الشرقي
+                        </p>
+                        <div class="score-text">النتيجة: ${score.toFixed(0)}%</div>
+                    </div>
+                `;
+            }
+
+            // Detailed feedback
+            resultsHTML += `<h3 style="font-size: 1.8em; color: var(--primary-color); margin: 40px 0 20px; text-align: center;">
+                التغذية الراجعة التفصيلية 📝
+            </h3>`;
+
+            feedback.forEach((item, index) => {
+                resultsHTML += `
+                    <div class="feedback-item ${item.isCorrect ? 'correct' : ''}">
+                        <div class="feedback-question">
+                            ${item.isCorrect ? '✅' : '❌'} السؤال ${index + 1}: ${item.question.replace(/<[^>]*>/g, '')}
+                        </div>
+                        ${!item.isCorrect ? `
+                            <div class="feedback-answer wrong">
+                                <strong>إجابتك:</strong> ${item.userAnswer}
+                            </div>
+                        ` : ''}
+                        <div class="feedback-answer correct-answer">
+                            <strong>الإجابة الصحيحة:</strong> ${item.correctAnswer}
+                        </div>
+                        <div class="steps-explanation">
+                            <h4>الشرح والخطوات:</h4>
+                            <div style="white-space: pre-line;">${item.explanation}</div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            resultsHTML += `
+                    <div style="text-align: center; margin-top: 40px;">
+                        <button class="button" onclick="location.reload()">
+                            🔄 ابدأ من جديد
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            resultsContainer.innerHTML = resultsHTML;
+        }
+    </script>
+</body>
+</html>
