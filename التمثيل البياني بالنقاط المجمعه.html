@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورقة عمل التمثيل البياني بالنقاط المجمعة - الصف الخامس</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Cairo:wght@400;600;700;900&display=swap');
+        
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --danger: #ef4444;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --text-dark: #1e293b;
+            --text-gray: #64748b;
+            --border: #e2e8f0;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            direction: rtl;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 40px var(--shadow);
+            margin-bottom: 30px;
+            border: 3px solid var(--primary);
+        }
+        
+        .school-name {
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.4rem;
+            color: var(--primary-dark);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .worksheet-title {
+            font-family: 'Cairo', sans-serif;
+            font-size: 2rem;
+            color: var(--primary);
+            font-weight: 900;
+            margin: 15px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .grade-info {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            font-weight: 600;
+        }
+        
+        .student-info {
+            background: var(--bg-white);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+        
+        .input-group {
+            margin-bottom: 15px;
+        }
+        
+        .input-group label {
+            display: block;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 12px 20px;
+            font-size: 1.1rem;
+            font-family: 'Tajawal', sans-serif;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        .level-selector {
+            background: var(--bg-white);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+        
+        .level-selector h2 {
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.6rem;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 800;
+        }
+        
+        .levels {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .level-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            color: white;
+        }
+        
+        .level-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+        }
+        
+        .level-card.selected {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border: 3px solid #ffffff;
+        }
+        
+        .level-card h3 {
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+        
+        .level-card p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .start-btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+            display: block;
+            margin: 20px auto;
+        }
+        
+        .start-btn:hover {
+            background: #059669;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+        }
+        
+        .start-btn:disabled {
+            background: var(--text-gray);
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .quiz-container {
+            display: none;
+            background: var(--bg-white);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 4px 20px var(--shadow);
+            margin-bottom: 30px;
+        }
+        
+        .quiz-container.active {
+            display: block;
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .question {
+            margin-bottom: 40px;
+            padding: 25px;
+            background: var(--bg-light);
+            border-radius: 12px;
+            border-right: 5px solid var(--primary);
+        }
+        
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .question-number {
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        
+        .bloom-tag {
+            background: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .question-text {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            font-weight: 600;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        
+        .line-plot-container {
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .line-plot-title {
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .option {
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+            text-align: right;
+        }
+        
+        .option:hover {
+            border-color: var(--primary);
+            background: #eff6ff;
+            transform: translateX(-5px);
+        }
+        
+        .option.selected {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .drag-drop-container {
+            margin-top: 20px;
+        }
+        
+        .drag-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f1f5f9;
+            border-radius: 10px;
+            min-height: 60px;
+        }
+        
+        .drag-item {
+            background: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: move;
+            font-weight: 600;
+            transition: all 0.3s;
+            user-select: none;
+        }
+        
+        .drag-item:hover {
+            background: var(--primary-dark);
+            transform: scale(1.05);
+        }
+        
+        .drag-item.dragging {
+            opacity: 0.5;
+        }
+        
+        .drop-zones {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .drop-zone {
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            padding: 15px 25px;
+            min-width: 120px;
+            min-height: 50px;
+            background: white;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .drop-zone.drag-over {
+            border-color: var(--secondary);
+            background: #d1fae5;
+        }
+        
+        .drop-zone .drag-item {
+            cursor: default;
+        }
+        
+        .submit-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            font-size: 1.2rem;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+            display: block;
+            margin: 30px auto;
+        }
+        
+        .submit-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+        }
+        
+        .results {
+            display: none;
+            background: var(--bg-white);
+            border-radius: 15px;
+            padding: 35px;
+            box-shadow: 0 4px 20px var(--shadow);
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        .results.active {
+            display: block;
+        }
+        
+        .score-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .score-card h2 {
+            font-family: 'Cairo', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+        
+        .score-value {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin: 20px 0;
+        }
+        
+        .feedback-section {
+            margin-top: 30px;
+        }
+        
+        .feedback-item {
+            background: var(--bg-light);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-right: 4px solid var(--danger);
+        }
+        
+        .feedback-item.correct {
+            border-right-color: var(--secondary);
+        }
+        
+        .feedback-question {
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .feedback-answer {
+            margin: 8px 0;
+            padding: 10px;
+            border-radius: 6px;
+        }
+        
+        .your-answer {
+            background: #fee2e2;
+            color: #991b1b;
+            font-weight: 600;
+        }
+        
+        .correct-answer {
+            background: #d1fae5;
+            color: #065f46;
+            font-weight: 600;
+        }
+        
+        .explanation {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border-right: 3px solid var(--accent);
+            line-height: 1.6;
+        }
+        
+        .certificate {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            border: 5px solid #b45309;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            margin: 30px 0;
+            box-shadow: 0 10px 40px rgba(251, 191, 36, 0.3);
+        }
+        
+        .certificate h2 {
+            font-family: 'Cairo', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #78350f;
+            margin-bottom: 20px;
+        }
+        
+        .certificate-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        
+        .certificate-text {
+            font-size: 1.3rem;
+            color: #78350f;
+            font-weight: 600;
+            margin: 15px 0;
+        }
+        
+        .restart-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+            margin: 10px;
+        }
+        
+        .restart-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            .submit-btn, .restart-btn, .start-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="school-name">🏫 مدرسة محمد بن حمد الشرقي ح2 بنين</div>
+            <h1 class="worksheet-title">📊 ورقة عمل التمثيل البياني بالنقاط المجمعة</h1>
+            <p class="grade-info">الصف الخامس - وحدة البيانات</p>
+        </div>
+
+        <!-- Student Info -->
+        <div class="student-info" id="studentInfoSection">
+            <div class="input-group">
+                <label for="studentName">👤 اسم الطالب:</label>
+                <input type="text" id="studentName" placeholder="أدخل اسمك هنا">
+            </div>
+        </div>
+
+        <!-- Level Selection -->
+        <div class="level-selector" id="levelSelector">
+            <h2>🎯 اختر مستواك</h2>
+            <div class="levels">
+                <div class="level-card" data-level="innovators">
+                    <h3>🌟 المبتكرون</h3>
+                    <p>المستوى الأساسي</p>
+                    <p>5 أسئلة</p>
+                </div>
+                <div class="level-card" data-level="distinguished">
+                    <h3>⭐ المتميزون</h3>
+                    <p>المستوى المتوسط</p>
+                    <p>5 أسئلة</p>
+                </div>
+                <div class="level-card" data-level="creative">
+                    <h3>🏆 المبدعون</h3>
+                    <p>المستوى المتقدم</p>
+                    <p>5 أسئلة</p>
+                </div>
+            </div>
+            <button class="start-btn" id="startBtn" disabled>ابدأ الاختبار</button>
+        </div>
+
+        <!-- Quiz Container -->
+        <div class="quiz-container" id="quizContainer"></div>
+
+        <!-- Results -->
+        <div class="results" id="resultsSection"></div>
+    </div>
+
+    <script>
+        // Data Structure
+        const questionsData = {
+            innovators: [
+                {
+                    id: 1,
+                    bloom: "التذكر",
+                    type: "mcq",
+                    question: "انظر إلى التمثيل البياني بالنقاط المجمعة التالي الذي يوضح عدد الكتب المقروءة:<br><strong>ما عدد الطلاب الذين قرأوا 3 كتب؟</strong>",
+                    plotData: {
+                        title: "عدد الكتب المقروءة",
+                        xLabel: "Number of Books",
+                        values: [2, 2, 3, 3, 3, 4, 4, 5],
+                        xRange: [1, 6]
+                    },
+                    options: ["طالب واحد", "طالبان", "3 طلاب", "4 طلاب"],
+                    correct: 2,
+                    explanation: "عند النظر إلى التمثيل البياني، نجد أن عند العدد 3 على المحور الأفقي توجد 3 نقاط، وهذا يعني أن 3 طلاب قرأوا 3 كتب."
+                },
+                {
+                    id: 2,
+                    bloom: "الفهم",
+                    type: "mcq",
+                    question: "التمثيل التالي يوضح أطوال النباتات بالسنتيمتر:<br><strong>ما الطول الأكثر تكراراً؟</strong>",
+                    plotData: {
+                        title: "أطوال النباتات (cm)",
+                        xLabel: "Height (cm)",
+                        values: [10, 12, 12, 12, 14, 14, 15],
+                        xRange: [9, 16]
+                    },
+                    options: ["10 cm", "12 cm", "14 cm", "15 cm"],
+                    correct: 1,
+                    explanation: "الطول 12 cm يظهر 3 مرات في التمثيل البياني، وهو أكثر من أي طول آخر، لذلك هو الأكثر تكراراً."
+                },
+                {
+                    id: 3,
+                    bloom: "التطبيق",
+                    type: "drag",
+                    question: "سجل أحمد درجات الحرارة في 5 أيام: <strong>20, 22, 22, 24, 26</strong><br>اسحب الأرقام الصحيحة لإكمال الجملة:",
+                    sentence: "أعلى درجة حرارة كانت ____ وأقل درجة حرارة كانت ____",
+                    dragItems: ["20", "22", "24", "26", "28"],
+                    dropZones: 2,
+                    correct: ["26", "20"],
+                    explanation: "من البيانات المعطاة: 20, 22, 22, 24, 26، نجد أن أعلى درجة حرارة هي 26 وأقل درجة حرارة هي 20."
+                },
+                {
+                    id: 4,
+                    bloom: "التحليل",
+                    type: "mcq",
+                    question: "التمثيل يوضح أوزان الحقائب المدرسية بالكيلوجرام:<br><strong>كم عدد الحقائب التي يزيد وزنها عن 4 kg؟</strong>",
+                    plotData: {
+                        title: "أوزان الحقائب (kg)",
+                        xLabel: "Weight (kg)",
+                        values: [3, 4, 4, 5, 5, 5, 6],
+                        xRange: [2, 7]
+                    },
+                    options: ["حقيبة واحدة", "حقيبتان", "3 حقائب", "4 حقائب"],
+                    correct: 3,
+                    explanation: "الحقائب التي يزيد وزنها عن 4 kg هي: ثلاث حقائب وزنها 5 kg وحقيبة واحدة وزنها 6 kg، إذن المجموع = 4 حقائب."
+                },
+                {
+                    id: 5,
+                    bloom: "التقييم",
+                    type: "mcq",
+                    question: "قامت فاطمة بعمل تمثيل بياني لعدد التفاحات المباعة يومياً:<br><strong>في أي يوم كان عدد التفاحات الأقل؟</strong>",
+                    plotData: {
+                        title: "عدد التفاحات المباعة",
+                        xLabel: "Number of Apples",
+                        values: [8, 10, 10, 12, 14],
+                        xRange: [7, 15],
+                        labels: ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس"]
+                    },
+                    options: ["الأحد", "الاثنين", "الأربعاء", "الخميس"],
+                    correct: 0,
+                    explanation: "يوم الأحد بيعت 8 تفاحات فقط، وهذا هو أقل عدد مقارنة بباقي الأيام."
+                }
+            ],
+            distinguished: [
+                {
+                    id: 1,
+                    bloom: "الفهم",
+                    type: "mcq",
+                    question: "التمثيل يوضح أعمار الأطفال في النادي الصيفي:<br><strong>ما المدى (الفرق بين أكبر وأصغر قيمة)؟</strong>",
+                    plotData: {
+                        title: "أعمار الأطفال (years)",
+                        xLabel: "Age (years)",
+                        values: [8, 9, 9, 10, 10, 10, 11, 12],
+                        xRange: [7, 13]
+                    },
+                    options: ["3 years", "4 years", "5 years", "6 years"],
+                    correct: 1,
+                    explanation: "أكبر عمر = 12 سنة، أصغر عمر = 8 سنوات، المدى = 12 - 8 = 4 سنوات."
+                },
+                {
+                    id: 2,
+                    bloom: "التطبيق",
+                    type: "drag",
+                    question: "البيانات التالية تمثل أطوال قفزات الطلاب بالسنتيمتر: <strong>120, 125, 125, 130, 135</strong><br>اسحب الإجابات الصحيحة:",
+                    sentence: "عدد القيم الكلية ____ والمنوال هو ____",
+                    dragItems: ["3", "4", "5", "120", "125", "130"],
+                    dropZones: 2,
+                    correct: ["5", "125"],
+                    explanation: "عدد القيم الكلية = 5 قيم. المنوال (القيمة الأكثر تكراراً) = 125 cm حيث تكررت مرتين."
+                },
+                {
+                    id: 3,
+                    bloom: "التحليل",
+                    type: "mcq",
+                    question: "التمثيل يوضح عدد الأهداف في مباريات كرة القدم:<br><strong>كم مباراة سجل فيها أقل من 3 أهداف؟</strong>",
+                    plotData: {
+                        title: "عدد الأهداف في المباريات",
+                        xLabel: "Number of Goals",
+                        values: [1, 2, 2, 3, 3, 4, 5],
+                        xRange: [0, 6]
+                    },
+                    options: ["مباراة واحدة", "مباراتان", "3 مباريات", "4 مباريات"],
+                    correct: 2,
+                    explanation: "المباريات التي سجل فيها أقل من 3 أهداف: مباراة واحدة بهدف واحد، ومباراتان بهدفين. المجموع = 3 مباريات."
+                },
+                {
+                    id: 4,
+                    bloom: "التركيب",
+                    type: "mcq",
+                    question: "إذا أضفنا قيمة جديدة (15) إلى البيانات الموضحة في التمثيل:<br><strong>ماذا سيحدث للمدى؟</strong>",
+                    plotData: {
+                        title: "درجات الاختبار",
+                        xLabel: "Score",
+                        values: [8, 9, 10, 10, 11, 12],
+                        xRange: [7, 13]
+                    },
+                    options: ["سيقل", "سيبقى كما هو", "سيزداد", "لا يمكن تحديده"],
+                    correct: 2,
+                    explanation: "المدى الحالي = 12 - 8 = 4. عند إضافة القيمة 15، المدى الجديد = 15 - 8 = 7، إذن المدى سيزداد."
+                },
+                {
+                    id: 5,
+                    bloom: "التقييم",
+                    type: "mcq",
+                    question: "مقارنة بين تمثيلين بيانيين لعدد الزوار:<br><strong>أي أسبوع كان الأكثر استقراراً (أقل تفاوت)؟</strong>",
+                    plotData: {
+                        title: "الأسبوع الأول: [20, 22, 21, 23, 22] | الأسبوع الثاني: [15, 25, 18, 28, 20]",
+                        xLabel: "",
+                        values: [],
+                        xRange: [0, 1]
+                    },
+                    options: ["الأسبوع الأول", "الأسبوع الثاني", "متساويان", "لا يمكن المقارنة"],
+                    correct: 0,
+                    explanation: "الأسبوع الأول: المدى = 23 - 20 = 3. الأسبوع الثاني: المدى = 28 - 15 = 13. الأسبوع الأول أكثر استقراراً لأن المدى أقل."
+                }
+            ],
+            creative: [
+                {
+                    id: 1,
+                    bloom: "التحليل",
+                    type: "mcq",
+                    question: "التمثيل يوضح مسافات الرحلات اليومية بالكيلومتر:<br><strong>ما الوسيط (القيمة الوسطى) للبيانات؟</strong>",
+                    plotData: {
+                        title: "مسافات الرحلات (km)",
+                        xLabel: "Distance (km)",
+                        values: [5, 8, 10, 12, 15],
+                        xRange: [4, 16]
+                    },
+                    options: ["8 km", "10 km", "12 km", "15 km"],
+                    correct: 1,
+                    explanation: "البيانات مرتبة: 5, 8, 10, 12, 15. عدد القيم = 5 (فردي)، الوسيط = القيمة في المنتصف = 10 km."
+                },
+                {
+                    id: 2,
+                    bloom: "التركيب",
+                    type: "drag",
+                    question: "أراد معلم إنشاء تمثيل بياني لدرجات طلابه: <strong>85, 90, 90, 95, 100</strong><br>اسحب الإجابات لإكمال التحليل:",
+                    sentence: "الوسيط ____ والمتوسط الحسابي ____",
+                    dragItems: ["85", "88", "90", "92", "95", "100"],
+                    dropZones: 2,
+                    correct: ["90", "92"],
+                    explanation: "الوسيط (القيمة الوسطى) = 90. المتوسط الحسابي = (85+90+90+95+100) ÷ 5 = 460 ÷ 5 = 92."
+                },
+                {
+                    id: 3,
+                    bloom: "التطبيق",
+                    type: "mcq",
+                    question: "التمثيل يوضح أوزان الطرود البريدية:<br><strong>إذا كان سعر الشحن 2 درهم لكل كيلوجرام، كم التكلفة الإجمالية؟</strong>",
+                    plotData: {
+                        title: "أوزان الطرود (kg)",
+                        xLabel: "Weight (kg)",
+                        values: [3, 4, 4, 5, 6],
+                        xRange: [2, 7]
+                    },
+                    options: ["40 AED", "44 AED", "48 AED", "52 AED"],
+                    correct: 1,
+                    explanation: "مجموع الأوزان = 3+4+4+5+6 = 22 kg. التكلفة الإجمالية = 22 × 2 = 44 درهم."
+                },
+                {
+                    id: 4,
+                    bloom: "التقييم",
+                    type: "mcq",
+                    question: "قارن بين مجموعتين من البيانات:<br>المجموعة A: [10, 12, 14, 16, 18]<br>المجموعة B: [10, 10, 14, 18, 18]<br><strong>أي مجموعة لها تشتت أكبر في القيم؟</strong>",
+                    plotData: {
+                        title: "المجموعة A vs المجموعة B",
+                        xLabel: "",
+                        values: [],
+                        xRange: [0, 1]
+                    },
+                    options: ["المجموعة A", "المجموعة B", "متساويتان", "لا يمكن المقارنة"],
+                    correct: 0,
+                    explanation: "المجموعة A: قيم موزعة بانتظام (10, 12, 14, 16, 18). المجموعة B: قيم مركزة (10 مكررة، 18 مكررة). المجموعة A لها تشتت أكبر."
+                },
+                {
+                    id: 5,
+                    bloom: "الإبداع",
+                    type: "mcq",
+                    question: "أراد باحث جمع بيانات عن أعمار المشاركين في مسابقة:<br><strong>ما أفضل طريقة لتمثيل البيانات إذا كانت الأعمار من 5 إلى 50 سنة؟</strong>",
+                    plotData: {
+                        title: "أعمار المشاركين",
+                        xLabel: "",
+                        values: [],
+                        xRange: [0, 1]
+                    },
+                    options: ["تمثيل بياني بنقاط مجمعة لكل عمر", "تجميع الأعمار في فئات (5-10, 11-15...)", "استخدام جدول فقط", "رسم صورة"],
+                    correct: 1,
+                    explanation: "عند وجود نطاق واسع من البيانات (5-50 سنة)، من الأفضل تجميعها في فئات لتسهيل القراءة والتحليل. التمثيل بنقاط فردية لكل عمر سيكون مزدحماً وصعب القراءة."
+                }
+            ]
+        };
+
+        // State
+        let currentLevel = null;
+        let currentQuestions = [];
+        let studentAnswers = [];
+        let studentName = '';
+
+        // Elements
+        const studentNameInput = document.getElementById('studentName');
+        const levelCards = document.querySelectorAll('.level-card');
+        const startBtn = document.getElementById('startBtn');
+        const levelSelector = document.getElementById('levelSelector');
+        const quizContainer = document.getElementById('quizContainer');
+        const resultsSection = document.getElementById('resultsSection');
+
+        // Event Listeners
+        studentNameInput.addEventListener('input', validateForm);
+        levelCards.forEach(card => {
+            card.addEventListener('click', () => selectLevel(card));
+        });
+        startBtn.addEventListener('click', startQuiz);
+
+        function validateForm() {
+            const name = studentNameInput.value.trim();
+            startBtn.disabled = !(name && currentLevel);
+        }
+
+        function selectLevel(card) {
+            levelCards.forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+            currentLevel = card.dataset.level;
+            validateForm();
+        }
+
+        function startQuiz() {
+            studentName = studentNameInput.value.trim();
+            currentQuestions = questionsData[currentLevel];
+            studentAnswers = new Array(currentQuestions.length).fill(null);
+            
+            document.getElementById('studentInfoSection').style.display = 'none';
+            levelSelector.style.display = 'none';
+            quizContainer.classList.add('active');
+            
+            renderQuiz();
+        }
+
+        function createLinePlot(data) {
+            const width = 600;
+            const height = 300;
+            const padding = 60;
+            const plotWidth = width - 2 * padding;
+            const plotHeight = height - 2 * padding;
+            
+            const xMin = data.xRange[0];
+            const xMax = data.xRange[1];
+            const xScale = plotWidth / (xMax - xMin);
+            
+            // Count frequencies
+            const frequencies = {};
+            data.values.forEach(v => {
+                frequencies[v] = (frequencies[v] || 0) + 1;
+            });
+            
+            let svg = `<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">`;
+            
+            // Background
+            svg += `<rect width="${width}" height="${height}" fill="#f8fafc" rx="10"/>`;
+            
+            // Title
+            svg += `<text x="${width/2}" y="30" text-anchor="middle" font-family="Tajawal" font-size="18" font-weight="700" fill="#1e293b">${data.title}</text>`;
+            
+            // X-axis
+            svg += `<line x1="${padding}" y1="${height - padding}" x2="${width - padding}" y2="${height - padding}" stroke="#64748b" stroke-width="2"/>`;
+            
+            // Y-axis
+            svg += `<line x1="${padding}" y1="${padding}" x2="${padding}" y2="${height - padding}" stroke="#64748b" stroke-width="2"/>`;
+            
+            // X-axis label
+            svg += `<text x="${width/2}" y="${height - 10}" text-anchor="middle" font-family="Arial" font-size="14" fill="#64748b">${data.xLabel}</text>`;
+            
+            // X-axis ticks and labels
+            for (let x = xMin; x <= xMax; x++) {
+                const xPos = padding + (x - xMin) * xScale;
+                svg += `<line x1="${xPos}" y1="${height - padding}" x2="${xPos}" y2="${height - padding + 5}" stroke="#64748b" stroke-width="2"/>`;
+                svg += `<text x="${xPos}" y="${height - padding + 20}" text-anchor="middle" font-family="Arial" font-size="14" fill="#1e293b">${x}</text>`;
+            }
+            
+            // Plot points (stacked)
+            Object.keys(frequencies).forEach(value => {
+                const x = parseFloat(value);
+                const count = frequencies[value];
+                const xPos = padding + (x - xMin) * xScale;
+                
+                for (let i = 0; i < count; i++) {
+                    const yPos = height - padding - (i * 20) - 10;
+                    svg += `<circle cx="${xPos}" cy="${yPos}" r="8" fill="#2563eb" stroke="#1e40af" stroke-width="2"/>`;
+                }
+            });
+            
+            svg += `</svg>`;
+            return svg;
+        }
+
+        function renderQuiz() {
+            let html = '<h2 style="font-family: Cairo; font-size: 1.8rem; color: #1e293b; margin-bottom: 25px; text-align: center;">📝 أجب عن الأسئلة التالية</h2>';
+            
+            currentQuestions.forEach((q, index) => {
+                html += `<div class="question" data-question="${index}">`;
+                html += `<div class="question-header">`;
+                html += `<span class="question-number">السؤال ${index + 1} من 5</span>`;
+                html += `<span class="bloom-tag">تصنيف بلوم: ${q.bloom}</span>`;
+                html += `</div>`;
+                html += `<div class="question-text">${q.question}</div>`;
+                
+                // Add plot if exists
+                if (q.plotData && q.plotData.values.length > 0) {
+                    html += `<div class="line-plot-container">`;
+                    html += `<div class="line-plot-title">${q.plotData.title}</div>`;
+                    html += createLinePlot(q.plotData);
+                    html += `</div>`;
+                }
+                
+                if (q.type === 'mcq') {
+                    html += `<div class="options">`;
+                    q.options.forEach((option, i) => {
+                        html += `<div class="option" data-question="${index}" data-option="${i}">${option}</div>`;
+                    });
+                    html += `</div>`;
+                } else if (q.type === 'drag') {
+                    html += `<div class="drag-drop-container">`;
+                    html += `<div class="sentence-template" style="font-size: 1.2rem; font-weight: 600; color: #1e293b; margin-bottom: 15px;">${q.sentence}</div>`;
+                    html += `<div class="drag-items" data-question="${index}">`;
+                    q.dragItems.forEach((item, i) => {
+                        html += `<div class="drag-item" draggable="true" data-value="${item}">${item}</div>`;
+                    });
+                    html += `</div>`;
+                    html += `<div class="drop-zones">`;
+                    for (let i = 0; i < q.dropZones; i++) {
+                        html += `<div class="drop-zone" data-question="${index}" data-zone="${i}"></div>`;
+                    }
+                    html += `</div>`;
+                    html += `</div>`;
+                }
+                
+                html += `</div>`;
+            });
+            
+            html += `<button class="submit-btn" onclick="submitQuiz()">إرسال الإجابات</button>`;
+            quizContainer.innerHTML = html;
+            
+            // Add event listeners for MCQ
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.addEventListener('click', function() {
+                    const qIndex = parseInt(this.dataset.question);
+                    const optIndex = parseInt(this.dataset.option);
+                    
+                    document.querySelectorAll(`.option[data-question="${qIndex}"]`).forEach(o => {
+                        o.classList.remove('selected');
+                    });
+                    this.classList.add('selected');
+                    studentAnswers[qIndex] = optIndex;
+                });
+            });
+            
+            // Add drag and drop listeners
+            setupDragAndDrop();
+        }
+
+        function setupDragAndDrop() {
+            const dragItems = document.querySelectorAll('.drag-item');
+            const dropZones = document.querySelectorAll('.drop-zone');
+            
+            dragItems.forEach(item => {
+                item.addEventListener('dragstart', function(e) {
+                    e.dataTransfer.setData('text/plain', this.dataset.value);
+                    e.dataTransfer.setData('questionIndex', this.closest('.drag-drop-container').querySelector('.drag-items').dataset.question);
+                    this.classList.add('dragging');
+                });
+                
+                item.addEventListener('dragend', function() {
+                    this.classList.remove('dragging');
+                });
+            });
+            
+            dropZones.forEach(zone => {
+                zone.addEventListener('dragover', function(e) {
+                    e.preventDefault();
+                    this.classList.add('drag-over');
+                });
+                
+                zone.addEventListener('dragleave', function() {
+                    this.classList.remove('drag-over');
+                });
+                
+                zone.addEventListener('drop', function(e) {
+                    e.preventDefault();
+                    this.classList.remove('drag-over');
+                    
+                    const value = e.dataTransfer.getData('text/plain');
+                    const qIndex = parseInt(this.dataset.question);
+                    const zoneIndex = parseInt(this.dataset.zone);
+                    
+                    // Remove existing item if any
+                    while (this.firstChild) {
+                        this.firstChild.remove();
+                    }
+                    
+                    // Add new item
+                    const newItem = document.createElement('div');
+                    newItem.className = 'drag-item';
+                    newItem.textContent = value;
+                    newItem.dataset.value = value;
+                    this.appendChild(newItem);
+                    
+                    // Update answer
+                    if (!studentAnswers[qIndex]) {
+                        studentAnswers[qIndex] = [];
+                    }
+                    studentAnswers[qIndex][zoneIndex] = value;
+                });
+            });
+        }
+
+        function submitQuiz() {
+            // Check if all questions answered
+            let allAnswered = true;
+            currentQuestions.forEach((q, i) => {
+                if (q.type === 'mcq' && studentAnswers[i] === null) {
+                    allAnswered = false;
+                } else if (q.type === 'drag' && (!studentAnswers[i] || studentAnswers[i].length < q.dropZones)) {
+                    allAnswered = false;
+                }
+            });
+            
+            if (!allAnswered) {
+                alert('⚠️ يرجى الإجابة على جميع الأسئلة');
+                return;
+            }
+            
+            calculateResults();
+        }
+
+        function calculateResults() {
+            let correctCount = 0;
+            const feedback = [];
+            
+            currentQuestions.forEach((q, i) => {
+                let isCorrect = false;
+                let studentAnswer = '';
+                let correctAnswer = '';
+                
+                if (q.type === 'mcq') {
+                    isCorrect = studentAnswers[i] === q.correct;
+                    studentAnswer = q.options[studentAnswers[i]];
+                    correctAnswer = q.options[q.correct];
+                } else if (q.type === 'drag') {
+                    const studentAns = studentAnswers[i] || [];
+                    isCorrect = JSON.stringify(studentAns) === JSON.stringify(q.correct);
+                    studentAnswer = studentAns.join(' و ');
+                    correctAnswer = q.correct.join(' و ');
+                }
+                
+                if (isCorrect) correctCount++;
+                
+                feedback.push({
+                    question: q.question.replace(/<br>/g, ' ').replace(/<strong>/g, '').replace(/<\/strong>/g, ''),
+                    isCorrect,
+                    studentAnswer,
+                    correctAnswer,
+                    explanation: q.explanation
+                });
+            });
+            
+            const score = (correctCount / currentQuestions.length) * 100;
+            displayResults(score, correctCount, feedback);
+        }
+
+        function displayResults(score, correctCount, feedback) {
+            quizContainer.classList.remove('active');
+            resultsSection.classList.add('active');
+            
+            let html = `<div class="score-card">`;
+            html += `<h2>🎉 النتيجة النهائية</h2>`;
+            html += `<div class="score-value">${Math.round(score)}%</div>`;
+            html += `<p style="font-size: 1.3rem;">أجبت بشكل صحيح على ${correctCount} من ${currentQuestions.length} أسئلة</p>`;
+            html += `</div>`;
+            
+            // Certificate if score >= 70
+            if (score >= 70) {
+                html += `<div class="certificate">`;
+                html += `<div class="certificate-icon">🏆</div>`;
+                html += `<h2>شهادة تميز</h2>`;
+                html += `<p class="certificate-text">تُمنح هذه الشهادة للطالب المتميز</p>`;
+                html += `<p class="certificate-text" style="font-size: 1.6rem; font-weight: 800;">${studentName}</p>`;
+                html += `<p class="certificate-text">لحصوله على ${Math.round(score)}% في اختبار التمثيل البياني بالنقاط المجمعة</p>`;
+                html += `<p class="certificate-text">مدرسة محمد بن حمد الشرقي ح2 بنين</p>`;
+                html += `</div>`;
+            }
+            
+            html += `<div class="feedback-section">`;
+            html += `<h2 style="font-family: Cairo; font-size: 1.8rem; color: #1e293b; margin-bottom: 20px;">📋 التغذية الراجعة المفصلة</h2>`;
+            
+            feedback.forEach((f, i) => {
+                html += `<div class="feedback-item ${f.isCorrect ? 'correct' : ''}">`;
+                html += `<div class="feedback-question">السؤال ${i + 1}: ${f.question}</div>`;
+                
+                if (!f.isCorrect) {
+                    html += `<div class="feedback-answer your-answer">❌ إجابتك: ${f.studentAnswer}</div>`;
+                    html += `<div class="feedback-answer correct-answer">✅ الإجابة الصحيحة: ${f.correctAnswer}</div>`;
+                } else {
+                    html += `<div class="feedback-answer correct-answer">✅ إجابتك صحيحة: ${f.correctAnswer}</div>`;
+                }
+                
+                html += `<div class="explanation"><strong>💡 الشرح:</strong> ${f.explanation}</div>`;
+                html += `</div>`;
+            });
+            
+            html += `</div>`;
+            
+            html += `<div style="text-align: center; margin-top: 30px;">`;
+            html += `<button class="restart-btn" onclick="location.reload()">🔄 جولة جديدة</button>`;
+            html += `<button class="restart-btn" onclick="window.print()">🖨️ طباعة النتائج</button>`;
+            html += `</div>`;
+            
+            resultsSection.innerHTML = html;
+        }
+
+        function submitQuiz() {
+            // Check if all questions answered
+            let allAnswered = true;
+            currentQuestions.forEach((q, i) => {
+                if (q.type === 'mcq' && studentAnswers[i] === null) {
+                    allAnswered = false;
+                } else if (q.type === 'drag') {
+                    const dropZones = document.querySelectorAll(`.drop-zone[data-question="${i}"]`);
+                    let filledZones = 0;
+                    dropZones.forEach(zone => {
+                        if (zone.querySelector('.drag-item')) filledZones++;
+                    });
+                    if (filledZones < q.dropZones) allAnswered = false;
+                }
+            });
+            
+            if (!allAnswered) {
+                alert('⚠️ يرجى الإجابة على جميع الأسئلة قبل الإرسال');
+                return;
+            }
+            
+            // Collect drag and drop answers
+            currentQuestions.forEach((q, i) => {
+                if (q.type === 'drag') {
+                    const dropZones = document.querySelectorAll(`.drop-zone[data-question="${i}"]`);
+                    const answers = [];
+                    dropZones.forEach(zone => {
+                        const item = zone.querySelector('.drag-item');
+                        answers.push(item ? item.dataset.value : '');
+                    });
+                    studentAnswers[i] = answers;
+                }
+            });
+            
+            calculateResults();
+        }
+    </script>
+</body>
+</html>
